@@ -1,32 +1,20 @@
-// Each pattern is linear: no nested wildcards and no "consume a long run, then
-// fail a later token" backtracking.
+// Patrones lineales y específicos. No se marca HTML corriente como
+// <form>, <img> o <input> si no hay un vector XSS reconocible.
 const XSS_PATTERNS = [
   /<script\b/i,
   /<\/script>/i,
-  /\bon[a-z]+\s*=/i,
+  /\bon(?:abort|blur|change|click|close|contextmenu|copy|cut|dblclick|drag|drop|error|focus|input|invalid|keydown|keypress|keyup|load|mousedown|mouseenter|mouseleave|mousemove|mouseout|mouseover|mouseup|paste|reset|scroll|select|submit|toggle|unload|wheel)\s*=/i,
   /\bjavascript:/i,
   /\bvbscript:/i,
   /<iframe\b/i,
-  /\bexpression\s*\(/i,
-  /<img\b/i,
-  /<link\b/i,
   /<object\b/i,
   /<embed\b/i,
-  /<applet\b/i,
-  /<base\b/i,
-  /<form\b/i,
-  /<meta\b/i,
-  /<!--/,
   /<svg\b/i,
-  /<audio\b/i,
-  /<video\b/i,
-  /<source\b/i,
-  /<track\b/i,
-  /<textarea\b/i,
-  /<input\b/i,
-  /<button\b/i,
-  /<select\b/i,
-  /<option\b/i,
+  /\bexpression\s*\(/i,
+  /<img\b[^>]{0,2000}\bon[a-z]+\s*=/i,
+  /<link\b[^>]{0,2000}\bhref\s*=\s*["']?\s*javascript:/i,
+  /<base\b[^>]{0,2000}\bhref\s*=\s*["']?\s*javascript:/i,
+  /<meta\b[^>]{0,2000}http-equiv\s*=\s*["']?refresh/i,
   /\balert\s*\(/i,
   /\bconfirm\s*\(/i,
   /\bprompt\s*\(/i,
@@ -37,6 +25,12 @@ const XSS_PATTERNS = [
   /\bouterHTML\b\s*=/i,
 ];
 
+/**
+ * Detecta si hay un posible XSS en una cadena dada.
+ *
+ * @param input - La cadena a analizar.
+ * @returns `true` si se detecta un posible XSS, de lo contrario `false`.
+ */
 export function detectXSS(input: string): boolean {
   return XSS_PATTERNS.some((pattern) => pattern.test(input));
 }

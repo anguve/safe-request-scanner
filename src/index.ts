@@ -65,12 +65,18 @@ export function scanRequest(params: ScanRequestParams): string[] {
 
   if (url !== '') {
     const checkUrl = MERGED_OPTIONS.checkUrl;
-    if (checkUrl.values) {
+    if (checkUrl.values || checkUrl.keys) {
       issues = issues.concat(scanUrl(url, checkUrl));
     }
   }
 
-  if (Object.keys(body).length > 0) {
+  const hasBody =
+    body != null &&
+    (typeof body !== 'object' ||
+      Array.isArray(body) ||
+      Object.keys(body as object).length > 0);
+
+  if (hasBody) {
     const checkBody = MERGED_OPTIONS.checkBody;
     issues = issues.concat(scanBody(body, checkBody));
   }

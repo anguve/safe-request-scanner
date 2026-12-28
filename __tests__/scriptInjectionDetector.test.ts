@@ -9,5 +9,6 @@ describe('detectXPathInjection', () => {
 
   it('should return false for safe input', () => {
     expect(detectXPathInjection('Hello, world!')).toBe(false);
+    expect(detectXPathInjection('cats and dogs')).toBe(false);
   });
 });

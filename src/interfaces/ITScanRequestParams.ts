@@ -2,7 +2,7 @@ import { ScanOptions } from './ITScanOptions';
 
 export interface ScanRequestParams {
   url?: string;
-  body?: {};
+  body?: unknown;
   headers?: Record<string, string>;
   formData?: FormData;
   cookies?: Record<string, string>;

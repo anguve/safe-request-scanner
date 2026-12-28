@@ -1,21 +1,24 @@
 const LDAP_INJECTION_PATTERNS = [
   /ldap:\/\/|ldaps:\/\//i,
-  /\badmin\b/i,
-  /\bOU=/i,
-  /\bCN=/i,
-  /\bDC=/i,
-  /\bUID=/i,
+  /\*\)\(/,
+  /\)\(\|/,
+  /\)\(&/,
+  /\(\|/,
+  /\(&/,
+  /\)\(!/,
+  /\*\)/,
+  /\)\(uid=/i,
+  /\)\(cn=/i,
 ];
 
 /**
  * Detecta si hay una posible inyección LDAP en una cadena dada.
  *
+ * Ya no marca palabras sueltas como "admin" ni DNs legítimos del tipo
+ * OU=Users,DC=example,DC=com. Busca URLs LDAP y filtros de inyección.
+ *
  * @param input - La cadena a analizar.
  * @returns `true` si se detecta una posible inyección LDAP, de lo contrario `false`.
- *
- * @remarks
- * Esta función utiliza una serie de expresiones regulares para buscar patrones comunes de inyección LDAP en la cadena de entrada.
- * Los patrones incluyen operadores lógicos, atributos comunes de LDAP y caracteres especiales utilizados en consultas LDAP.
  *
  * @autor Andres Gutierrez Velez
  * @since 21/06/2024

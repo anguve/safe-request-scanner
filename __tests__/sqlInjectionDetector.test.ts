@@ -13,6 +13,8 @@ describe('isSQLSentence', () => {
 
   it('should return false for non-SQL sentences', () => {
     expect(isSQLSentence('Hello, world!')).toBe(false);
+    expect(isSQLSentence('order by date')).toBe(false);
+    expect(isSQLSentence('Please select a product')).toBe(false);
   });
 });
 
@@ -21,9 +23,12 @@ describe('detectSQLInjection', () => {
     expect(
       detectSQLInjection('SELECT * FROM users WHERE username = "admin" --'),
     ).toBe(true);
+    expect(detectSQLInjection("' OR 1=1 --")).toBe(true);
+    expect(detectSQLInjection('1 UNION SELECT password FROM users')).toBe(true);
   });
 
   it('should return false for safe input', () => {
     expect(detectSQLInjection('This is a safe string.')).toBe(false);
+    expect(detectSQLInjection('Please select a product')).toBe(false);
   });
 });

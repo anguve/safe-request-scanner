@@ -3,37 +3,31 @@ import { matchesInOrder } from '../utils/functions/matchesInOrder';
 const FILE_INCLUSION_SEQUENCES = [
   [/\binclude\b/gi, /\bhttp:\/\//gi],
   [/\binclude\b/gi, /\bftp:\/\//gi],
+  [/\brequire\b/gi, /\bhttp:\/\//gi],
+  [/\brequire\b/gi, /\bftp:\/\//gi],
 ];
 
 const FILE_INCLUSION_PATTERNS = [
-  /\bphp:\/\/input\b/,
-  /expect:\/\//,
-  /phar:\/\//,
-  /\bini_set\b/i,
-  /\bopen_basedir\b/i,
-  /\bload_file\b/i,
-  /\binto\b\s+\boutfile\b/i,
-  /\bfile:\/\/\b/,
-  /\bphp:\/\/\b/,
-  /<\?php/i,
+  /\.\.[\\/]/,
+  /\bphp:\/\/input\b/i,
+  /\bphp:\/\/filter\b/i,
+  /\bphp:\/\//i,
   /expect:\/\//i,
   /phar:\/\//i,
+  /\bfile:\/\//i,
+  /<\?php/i,
   /\bfile_put_contents\b/i,
-  /\bexec\b/i,
-  /\bsystem\b/i,
-  /\bshell_exec\b/i,
-  /\bpopen\b/i,
-  /\bproc_open\b/i,
+  /\bload_file\s*\(/i,
 ];
+
 /**
  * Detecta si hay una posible vulnerabilidad de inclusión de archivos en una cadena dada.
  *
+ * Busca path traversal, wrappers PHP y inclusiones remotas. Ya no marca
+ * system/exec como inclusión de archivos: eso corresponde a command injection.
+ *
  * @param input - La cadena a analizar.
  * @returns `true` si se detecta una posible vulnerabilidad de inclusión de archivos, de lo contrario `false`.
- *
- * @remarks
- * Esta función utiliza una serie de expresiones regulares para buscar patrones comunes de inclusión de archivos en la cadena de entrada.
- * Los patrones incluyen recorrido de directorios, inclusión de archivos remotos y acceso a archivos y directorios sensibles.
  *
  * @autor Andres Gutierrez Velez
  * @since 21/06/2024

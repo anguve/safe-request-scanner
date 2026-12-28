@@ -1,26 +1,30 @@
-const COMMAND_INJECTION_PATTERNS = [
-  /\b(eval|exec|system|popen|passthru|shell_exec|proc_open)\b/i,
-  /\b(sh|bash|perl|python|ruby|php|java|node|awk|find|xargs|wget|curl|netcat|nc|ftp|tftp|socat)\b/i,
-  /\b(rm|mv|cp|chmod|chown|chgrp)\b/i,
-  /\b(ps|top|kill|pkill|killall)\b/i,
-  /\b(ifconfig|ip a|ip addr|ip link|ip route)\b/i,
-  /\b(uname|id|whoami|hostname|dig|nslookup)\b/i,
+const COMMAND_CALL_PATTERNS = [
+  /\b(?:eval|exec|system|popen|passthru|shell_exec|proc_open)\s*\(/i,
 ];
+
+const SHELL_META_PATTERN = /(?:\|\||&&|[;|`]|\$\(|\n\s*(?:cat|ls|id|whoami|wget|curl)\b)/;
+
+const SHELL_COMMAND_PATTERN =
+  /\b(?:cat|ls|id|whoami|uname|wget|curl|nc|ncat|bash|sh|python|perl|ruby|php|chmod|chown|rm|mv|cp|kill|ifconfig|iptables)\b/i;
 
 /**
  * Detecta si hay una posible vulnerabilidad de inyección de comandos en una cadena dada.
  *
- * @param input - La cadena a analizar.
- * @returns `true` si se detecta una posible vulnerabilidad de inyección de comandos, de lo contrario `false`.
+ * Marca llamadas peligrosas como system(...) y combinaciones de
+ * metacaracteres de shell con comandos. Un texto normal como
+ * "find the file" ya no se considera inyección.
  *
- * @remarks
- * Esta función utiliza una serie de expresiones regulares para buscar patrones comunes de inyección de comandos en la cadena de entrada.
- * Los patrones incluyen operadores de shell, sustitución de comandos, comillas invertidas y funciones comunes de ejecución de comandos.
+ * @param input - La cadena a analizar.
+ * @returns `true` si se detecta una posible inyección de comandos, de lo contrario `false`.
  *
  * @autor Andres Gutierrez Velez
  * @since 21/06/2024
  * @contact sr.willardkraft@gmail.com
  */
 export function detectCommandInjection(input: string): boolean {
-  return COMMAND_INJECTION_PATTERNS.some((pattern) => pattern.test(input));
+  if (COMMAND_CALL_PATTERNS.some((pattern) => pattern.test(input))) {
+    return true;
+  }
+
+  return SHELL_META_PATTERN.test(input) && SHELL_COMMAND_PATTERN.test(input);
 }

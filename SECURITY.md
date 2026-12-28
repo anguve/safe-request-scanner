@@ -4,8 +4,8 @@
 
 | Version | Supported |
 | ------- | --------- |
-| 0.4.6-alpha | Yes |
-| < 0.4.6-alpha | No |
+| 0.4.7-alpha | Yes |
+| < 0.4.7-alpha | No |
 
 ## Reporting a vulnerability
 
@@ -34,8 +34,8 @@ Thanks to **F1Security Team HLML (@HLMLSAMDO)** for the private report of the re
 
 | Versión | Soportada |
 | ------- | --------- |
-| 0.4.6-alpha | Sí |
-| < 0.4.6-alpha | No |
+| 0.4.7-alpha | Sí |
+| < 0.4.7-alpha | No |
 
 ## Cómo reportar una vulnerabilidad
 
@@ -64,8 +64,8 @@ Gracias a **F1Security Team HLML (@HLMLSAMDO)** por el reporte privado del probl
 
 | 版本 | 是否支持 |
 | ---- | -------- |
-| 0.4.6-alpha | 是 |
-| < 0.4.6-alpha | 否 |
+| 0.4.7-alpha | 是 |
+| < 0.4.7-alpha | 否 |
 
 ## 报告漏洞
 
@@ -94,8 +94,8 @@ Gracias a **F1Security Team HLML (@HLMLSAMDO)** por el reporte privado del probl
 
 | バージョン | サポート |
 | ---------- | -------- |
-| 0.4.6-alpha | はい |
-| < 0.4.6-alpha | いいえ |
+| 0.4.7-alpha | はい |
+| < 0.4.7-alpha | いいえ |
 
 ## 脆弱性の報告
 
@@ -124,8 +124,8 @@ SQL および XXE 検出器における正規表現のサービス拒否（ReDoS
 
 | Версия | Поддерживается |
 | ------ | -------------- |
-| 0.4.6-alpha | Да |
-| < 0.4.6-alpha | Нет |
+| 0.4.7-alpha | Да |
+| < 0.4.7-alpha | Нет |
 
 ## Сообщение об уязвимости
 

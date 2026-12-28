@@ -4,8 +4,9 @@ export interface ScanOptions {
   detectSentences: boolean;
   detectReservedWords: boolean;
   /**
-   * Maximum number of characters scanned in a single key or value.
-   * Longer inputs are truncated and reported as an issue.
+   * Soft maximum length of a single key or value, in characters.
+   * Longer inputs are reported. Scanning continues up to HARD_SCAN_LIMIT
+   * so a payload after the soft limit is still inspected.
    * Defaults to 100_000.
    */
   maxLength?: number;

@@ -9,5 +9,7 @@ describe('detectXSS', () => {
 
   it('should return false for safe input', () => {
     expect(detectXSS('Hello, world!')).toBe(false);
+    expect(detectXSS('<form action="/login">')).toBe(false);
+    expect(detectXSS('<img src="cat.png">')).toBe(false);
   });
 });
