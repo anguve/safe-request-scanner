@@ -1,3 +1,5 @@
+import { matchesInOrder } from '../utils/functions/matchesInOrder';
+
 const RESERVED_WORDS = [
   'SELECT',
   'UPDATE',
@@ -39,16 +41,21 @@ const RESERVED_WORDS = [
   'CONVERT',
 ];
 
+// Two keywords, in this order, with other text between them.
+// Searching each part once keeps the running time linear.
+const SQL_SEQUENCES = [
+  [/\bSELECT\s/gi, /\sFROM\b/gi],
+  [/\bUPDATE\s/gi, /\sSET\b/gi],
+  [/\bDELETE\s/gi, /\sFROM\b/gi],
+  [/\bUNION\s/gi, /\sSELECT\b/gi],
+  [/\bJOIN\s/gi, /\sON\b/gi],
+];
+
 const SQL_PATTERNS = [
-  /\bSELECT\b\s+.*\s+\bFROM\b/i,
   /\bINSERT\b\s+INTO\b/i,
-  /\bUPDATE\b\s+.*\s+\bSET\b/i,
-  /\bDELETE\b\s+.*\s+\bFROM\b/i,
   /\bCREATE\b\s+TABLE\b/i,
   /\bDROP\b\s+TABLE\b/i,
   /\bALTER\b\s+TABLE\b/i,
-  /\bUNION\b\s+.*\s+\bSELECT\b/i,
-  /\bJOIN\b\s+.*\s+\bON\b/i,
   /\bCREATE\b\s+DATABASE\b/i,
   /\bCREATE\b\s+VIEW\b/i,
   /\bCREATE\b\s+INDEX\b/i,
@@ -93,7 +100,10 @@ export function isSQLSentence(input: string): boolean {
     return true;
   }
 
-  return SQL_PATTERNS.some((pattern) => pattern.test(upperInput));
+  return (
+    SQL_PATTERNS.some((pattern) => pattern.test(upperInput)) ||
+    SQL_SEQUENCES.some((parts) => matchesInOrder(upperInput, parts))
+  );
 }
 
 /**

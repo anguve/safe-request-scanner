@@ -11,6 +11,7 @@ const DEFAULT_OPTIONS: ScanOptions = {
   values: true,
   detectSentences: true,
   detectReservedWords: true,
+  maxLength: 100_000,
 };
 
 const DEFAULT_SCAN_OPTIONS = {

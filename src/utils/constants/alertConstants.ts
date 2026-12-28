@@ -15,4 +15,6 @@ export const ALERT_MESSAGES = {
     `File Inclusion detected in ${key}: "${value}".`,
   XXDetected: (key: string, value: string) =>
     `Potential XXE Injection detected in ${key}: "${value}".`,
+  inputTooLong: (key: string, maxLength: number) =>
+    `Input exceeds maximum scan length of ${maxLength} characters in ${key}.`,
 };

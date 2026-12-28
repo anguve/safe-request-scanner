@@ -10,6 +10,21 @@ import { detectXPathInjection } from '../../detectors/xpathInjectionDetector';
 import { detectXSS } from '../../detectors/xssDetector';
 import { ScanOptions } from '../../interfaces/ITScanOptions';
 import { ALERT_MESSAGES } from '../constants/alertConstants';
+import { DEFAULT_MAX_LENGTH } from '../constants/scanConstants';
+
+function clipForScan(
+  text: string,
+  key: string,
+  issues: string[],
+  maxLength: number,
+): string {
+  if (text.length <= maxLength) {
+    return text;
+  }
+
+  issues.push(ALERT_MESSAGES.inputTooLong(key, maxLength));
+  return text.slice(0, maxLength);
+}
 
 /**
  * Comprueba diferentes detectores de seguridad en un valor dado y agrega los problemas detectados a una lista de problemas.
@@ -36,11 +51,13 @@ export function checkDetectors(
   options: ScanOptions,
   isKey: boolean = false,
 ): void {
-  const stringValue = JSON.stringify(value);
+  const maxLength = options.maxLength ?? DEFAULT_MAX_LENGTH;
+  const rawValue = JSON.stringify(value);
   const stringKey = JSON.stringify(key);
+  const keyOrValue = isKey ? 'key' : stringKey;
+  const stringValue = clipForScan(rawValue, keyOrValue, issues, maxLength);
 
   const { detectSentences, detectReservedWords } = options;
-  const keyOrValue = isKey ? 'key' : stringKey;
 
   if (detectSentences && isSQLSentence(stringValue)) {
     issues.push(ALERT_MESSAGES.sqlSentenceDetected(keyOrValue, stringValue));

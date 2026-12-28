@@ -1,5 +1,7 @@
 # safe-request-scanner
 
+Security policy / Política de seguridad / 安全策略 / セキュリティポリシー / Политика безопасности: [SECURITY.md](SECURITY.md)
+
 ## Descripción
 
 `safe-request-scanner` es una librería diseñada para escanear solicitudes HTTP en busca de posibles vulnerabilidades de seguridad. Esta herramienta es capaz de detectar inyecciones SQL, XSS, inyecciones de comandos, LDAP, XPath e inclusiones de archivos.
@@ -115,7 +117,19 @@ Parámetros
 
 ### cookies: Las cookies de la solicitud.
 
-### options: Opciones de escaneo personalizadas.
+### options: Opciones de escaneo personalizadas. Cada bloque (`checkUrl`, `checkBody`, `checkHeaders`, `checkFormData`, `checkCookies`) acepta `maxLength` (por defecto `100000`). Las claves o valores más largos se recortan y se reportan.
+
+## Security / Seguridad / 安全 / セキュリティ / Безопасность
+
+**English.** Report vulnerabilities privately to sr.willardkraft@gmail.com or through [GitHub private reporting](https://github.com/anguve/safe-request-scanner/security/advisories/new). See [SECURITY.md](SECURITY.md). This library is a heuristic helper, not a web application firewall. Version 0.4.6-alpha fixes a regular-expression denial of service (ReDoS) in the SQL and XXE detectors. Credit: F1Security Team HLML (@HLMLSAMDO).
+
+**Español.** Reporta vulnerabilidades en privado a sr.willardkraft@gmail.com o mediante el [reporte privado de GitHub](https://github.com/anguve/safe-request-scanner/security/advisories/new). Consulta [SECURITY.md](SECURITY.md). Esta librería es una ayuda heurística, no un firewall de aplicaciones web. La versión 0.4.6-alpha corrige una denegación de servicio por expresiones regulares (ReDoS) en los detectores SQL y XXE. Crédito: F1Security Team HLML (@HLMLSAMDO).
+
+**中文。** 请通过 sr.willardkraft@gmail.com 或 [GitHub 私下报告](https://github.com/anguve/safe-request-scanner/security/advisories/new) 私下报告漏洞。详见 [SECURITY.md](SECURITY.md)。本库是启发式辅助工具，不是 Web 应用防火墙。0.4.6-alpha 修复了 SQL 与 XXE 检测器中的正则表达式拒绝服务（ReDoS）。致谢：F1Security Team HLML (@HLMLSAMDO)。
+
+**日本語。** 脆弱性は sr.willardkraft@gmail.com または [GitHub の非公開報告](https://github.com/anguve/safe-request-scanner/security/advisories/new) から非公開で報告してください。[SECURITY.md](SECURITY.md) を参照してください。本ライブラリはヒューリスティックな補助ツールであり、Web アプリケーションファイアウォールではありません。0.4.6-alpha は SQL および XXE 検出器の正規表現によるサービス拒否（ReDoS）を修正しています。クレジット: F1Security Team HLML (@HLMLSAMDO)。
+
+**Русский.** Сообщайте об уязвимостях конфиденциально на sr.willardkraft@gmail.com или через [конфиденциальный отчёт GitHub](https://github.com/anguve/safe-request-scanner/security/advisories/new). См. [SECURITY.md](SECURITY.md). Эта библиотека — эвристический помощник, а не межсетевой экран веб-приложений. Версия 0.4.6-alpha исправляет отказ в обслуживании из-за регулярных выражений (ReDoS) в детекторах SQL и XXE. Благодарность: F1Security Team HLML (@HLMLSAMDO).
 
 # Retorno
 
@@ -155,7 +169,7 @@ Parámetros
 
     {
         "name": "safe-request-scanner",
-        "version": "0.3.8-alpha",
+        "version": "0.4.6-alpha",
         "main": "dist/index.js",
         "types": "dist/index.d.ts",
         "scripts": {

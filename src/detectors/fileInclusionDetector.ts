@@ -1,6 +1,11 @@
+import { matchesInOrder } from '../utils/functions/matchesInOrder';
+
+const FILE_INCLUSION_SEQUENCES = [
+  [/\binclude\b/gi, /\bhttp:\/\//gi],
+  [/\binclude\b/gi, /\bftp:\/\//gi],
+];
+
 const FILE_INCLUSION_PATTERNS = [
-  /\binclude\b.*\bhttp:\/\//i,
-  /\binclude\b.*\bftp:\/\//i,
   /\bphp:\/\/input\b/,
   /expect:\/\//,
   /phar:\/\//,
@@ -35,5 +40,8 @@ const FILE_INCLUSION_PATTERNS = [
  * @contact sr.willardkraft@gmail.com
  */
 export function detectFileInclusion(input: string): boolean {
-  return FILE_INCLUSION_PATTERNS.some((pattern) => pattern.test(input));
+  return (
+    FILE_INCLUSION_PATTERNS.some((pattern) => pattern.test(input)) ||
+    FILE_INCLUSION_SEQUENCES.some((parts) => matchesInOrder(input, parts))
+  );
 }

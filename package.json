@@ -1,8 +1,16 @@
 {
   "name": "safe-request-scanner",
-  "version": "0.4.5-alpha",
+  "version": "0.4.6-alpha",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/anguve/safe-request-scanner.git"
+  },
+  "bugs": {
+    "url": "https://github.com/anguve/safe-request-scanner/issues"
+  },
+  "homepage": "https://github.com/anguve/safe-request-scanner#readme",
   "scripts": {
     "test": "jest",
     "test:watch": "jest --watch",

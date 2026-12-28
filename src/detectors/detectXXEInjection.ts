@@ -1,12 +1,13 @@
-const XXE_INJECTION_PATTERNS = [
-  /<!ENTITY\s+.*\s+SYSTEM\s+["'].*["']\s*>/i,
-  /<!DOCTYPE\s+.*\s+\[.*<!ENTITY\s+.*\s+SYSTEM\s+["'].*["']\s*>.*\]>/i,
-  /<!ENTITY\s+.*\s+PUBLIC\s+["'].*["']\s+["'].*["']\s*>/i,
-  /<!DOCTYPE\s+.*\s+\[.*<!ENTITY\s+.*\s+PUBLIC\s+["'].*["']\s+["'].*["']\s*>.*\]>/i,
-  /<!ELEMENT\s+.*\s+ANY\s+>/i,
-  /<!ENTITY\s+%.*;>/i,
-  /<!ENTITY\s+%.*SYSTEM.*;>/i,
-  /<!ENTITY\s+%.*PUBLIC.*;>/i,
+import { matchesInOrder } from '../utils/functions/matchesInOrder';
+
+// Each entry is a list of parts that must occur in this order.
+// The former "<!DOCTYPE ... <!ENTITY ..." patterns are covered by the first two
+// entries, because every text they matched contains such an ENTITY.
+const XXE_INJECTION_SEQUENCES = [
+  [/<!ENTITY\s/gi, /\sSYSTEM\s+["']/gi, /["']\s*>/gi],
+  [/<!ENTITY\s/gi, /\sPUBLIC\s+["']/gi, /["']\s+["']/gi, /["']\s*>/gi],
+  [/<!ELEMENT\s/gi, /\sANY\s+>/gi],
+  [/<!ENTITY\s+%/gi, /;>/gi],
 ];
 
 /**
@@ -16,5 +17,5 @@ const XXE_INJECTION_PATTERNS = [
  * @returns `true` if a potential XXE injection is detected, otherwise `false`.
  */
 export function detectXXEInjection(input: string): boolean {
-  return XXE_INJECTION_PATTERNS.some((pattern) => pattern.test(input));
+  return XXE_INJECTION_SEQUENCES.some((parts) => matchesInOrder(input, parts));
 }
