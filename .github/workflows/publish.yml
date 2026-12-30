@@ -1,0 +1,31 @@
+name: Publish to npm
+
+# Publishes with npm Trusted Publishing (OIDC): no npm token or 2FA code is
+# stored in the repository. Configure the trusted publisher on npmjs.com first.
+on:
+  workflow_dispatch:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+
+      # Trusted Publishing needs npm 11.5.1 or later.
+      - run: npm install -g npm@latest
+
+      - run: npm ci
+      - run: npm test -- --coverage=false
+      - run: npm run build
+      - run: npm publish --tag latest
