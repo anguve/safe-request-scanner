@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.9-alpha
+
+- Rewrite the README in English, Spanish, Korean, Chinese and Russian. No code changes.
+
 ## 0.4.8-alpha
 
 - Detect `DELETE FROM <table>` again. The DELETE entry added in 0.4.6-alpha needed two spaces between the keywords, so a plain `DELETE FROM users` was missed. Reported by F1Security Team HLML (@HLMLSAMDO).
