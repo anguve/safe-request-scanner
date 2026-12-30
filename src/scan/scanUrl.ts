@@ -2,16 +2,16 @@ import { ScanOptions } from '../interfaces/ITScanOptions';
 import { checkDetectors } from '../utils/functions/checkDetectors';
 
 /**
- * Escanea una URL dada en busca de problemas basados en las opciones proporcionadas.
- * Además de la URL completa, revisa las claves y valores de la query string.
+ * Scans a given URL for issues based on the options provided.
+ * Besides the full URL, it checks the query string keys and values.
  *
- * @param url - La URL que se va a escanear.
- * @param options - Las opciones para el escaneo.
- * @returns Un array de cadenas que representan los problemas detectados.
+ * @param url - The URL to scan.
+ * @param options - The scan options.
+ * @returns An array of strings describing the detected issues.
  *
- * @autor Andres Gutierrez Velez
- * @fecha 21/06/2024
- * @correoDeContacto sr.willardkraft@gmail.com
+ * @author Andres Gutierrez Velez
+ * @since 21/06/2024
+ * @contact sr.willardkraft@gmail.com
  */
 export function scanUrl(url: string, options: ScanOptions): string[] {
   const issues: string[] = [];
@@ -31,7 +31,7 @@ export function scanUrl(url: string, options: ScanOptions): string[] {
       }
     });
   } catch {
-    // Si la URL no se puede parsear, el escaneo de la cadena completa ya se hizo.
+    // If the URL cannot be parsed, the full string has already been scanned.
   }
 
   return issues;

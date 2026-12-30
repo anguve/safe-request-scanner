@@ -50,16 +50,16 @@ const SQL_INJECTION_PATTERNS = [
 ];
 
 /**
- * Verifica si una cadena dada contiene una sentencia SQL potencialmente peligrosa.
+ * Checks whether a given string contains a potentially dangerous SQL statement.
  *
- * Exige la forma de una sentencia (SELECT columnas FROM tabla, UPDATE tabla SET
- * columna =, DELETE FROM tabla, ...). Dos palabras reservadas sueltas en un
- * texto normal no bastan.
+ * It requires the shape of a statement (SELECT columns FROM table, UPDATE table SET
+ * column =, DELETE FROM table, ...). Two loose reserved words in ordinary
+ * text are not enough.
  *
- * @param input - La cadena a verificar.
- * @returns `true` si se detecta una sentencia SQL potencialmente peligrosa, de lo contrario `false`.
+ * @param input - The string to check.
+ * @returns `true` if a potentially dangerous SQL statement is detected, otherwise `false`.
  *
- * @autor Andres Gutierrez Velez
+ * @author Andres Gutierrez Velez
  * @since 21/06/2024
  * @contact sr.willardkraft@gmail.com
  */
@@ -68,15 +68,15 @@ export function isSQLSentence(input: string): boolean {
 }
 
 /**
- * Detecta si hay una posible inyección SQL en una cadena dada.
+ * Detects a potential SQL injection in a given string.
  *
- * Busca payloads de inyección (tautologías, UNION SELECT, comentarios
- * tras comillas, stacked queries) en lugar de cualquier palabra reservada.
+ * Looks for injection payloads (tautologies, UNION SELECT, comments
+ * after quotes, stacked queries) instead of any reserved word.
  *
- * @param input - La cadena a analizar.
- * @returns `true` si se detecta una posible inyección SQL, de lo contrario `false`.
+ * @param input - The string to analyze.
+ * @returns `true` if a potential SQL injection is detected, otherwise `false`.
  *
- * @autor Andres Gutierrez Velez
+ * @author Andres Gutierrez Velez
  * @since 21/06/2024
  * @contact sr.willardkraft@gmail.com
  */

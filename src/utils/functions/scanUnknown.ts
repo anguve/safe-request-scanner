@@ -13,19 +13,19 @@ export function createScanState(): ScanState {
 }
 
 /**
- * Recorre un valor desconocido y aplica los detectores a cada hoja.
- * Los objetos y arrays anidados se escanean en profundidad, sin serializar
- * el árbol entero a JSON antes de analizarlo.
+ * Walks an unknown value and runs the detectors on every leaf.
+ * Nested objects and arrays are scanned depth-first, without serializing
+ * the whole tree to JSON before analyzing it.
  *
- * Si se supera la profundidad máxima o el número máximo de valores, se
- * reporta como problema: un payload escondido más abajo no pasa en silencio.
+ * If the maximum depth or the maximum number of values is exceeded, this is
+ * reported as an issue, so a payload hidden further down does not go unnoticed.
  *
- * @param value - Valor a escanear.
- * @param key - Clave asociada al valor.
- * @param issues - Lista de problemas detectados.
- * @param options - Opciones de escaneo.
- * @param depth - Profundidad actual del recorrido.
- * @param state - Contadores compartidos del recorrido.
+ * @param value - The value to scan.
+ * @param key - The key associated with the value.
+ * @param issues - The list of detected issues.
+ * @param options - Scan options.
+ * @param depth - The current depth of the walk.
+ * @param state - Counters shared across the walk.
  */
 export function scanUnknown(
   value: unknown,

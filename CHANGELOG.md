@@ -2,7 +2,8 @@
 
 ## 0.4.9-alpha
 
-- Rewrite the README in English, Spanish, Korean, Chinese and Russian. No code changes.
+- Rewrite the README in English, Spanish, Korean, Chinese and Russian.
+- Translate all JSDoc and code comments to English, and standardize the `@author`, `@since` and `@contact` tags. No code changes.
 
 ## 0.4.8-alpha
 

@@ -1,5 +1,5 @@
-// Patrones lineales y específicos. No se marca HTML corriente como
-// <form>, <img> o <input> si no hay un vector XSS reconocible.
+// Linear, specific patterns. Ordinary HTML such as <form>, <img> or
+// <input> is not flagged unless there is a recognizable XSS vector.
 const XSS_PATTERNS = [
   /<script\b/i,
   /<\/script>/i,
@@ -25,10 +25,10 @@ const XSS_PATTERNS = [
 ];
 
 /**
- * Detecta si hay un posible XSS en una cadena dada.
+ * Detects a potential XSS in a given string.
  *
- * @param input - La cadena a analizar.
- * @returns `true` si se detecta un posible XSS, de lo contrario `false`.
+ * @param input - The string to analyze.
+ * @returns `true` if a potential XSS is detected, otherwise `false`.
  */
 export function detectXSS(input: string): boolean {
   return XSS_PATTERNS.some((pattern) => pattern.test(input));

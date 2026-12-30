@@ -2,14 +2,14 @@ import { ScanOptions } from '../interfaces/ITScanOptions';
 import { checkDetectors } from '../utils/functions/checkDetectors';
 
 /**
- * Escanea los encabezados de una solicitud HTTP y busca posibles problemas de seguridad.
+ * Scans the headers of an HTTP request for potential security issues.
  *
- * @param headers - Los encabezados de la solicitud HTTP.
- * @param options - Opciones de escaneo.
- * @returns Un array de cadenas que representan los problemas encontrados en los encabezados.
+ * @param headers - The HTTP request headers.
+ * @param options - Scan options.
+ * @returns An array of strings describing the issues found in the headers.
  *
  * @remarks
- * Esta función recorre los encabezados de la solicitud HTTP y realiza un escaneo de seguridad en las claves y/o valores de los encabezados, según las opciones proporcionadas.
+ * This function walks the HTTP request headers and runs a security scan on the header keys and/or values, depending on the options provided.
  * @author Andres Gutierrez Velez
  * @since 21/06/2024
  * @contact sr.willardkraft@gmail.com

@@ -6,16 +6,16 @@ import {
 } from '../utils/functions/scanUnknown';
 
 /**
- * Escanea los datos de un objeto FormData en busca de posibles problemas de seguridad.
+ * Scans the data of a FormData object for potential security issues.
  *
- * @param formData - El objeto FormData que se va a escanear.
- * @param options - Opciones de escaneo.
- * @returns Un array de strings que contiene los problemas encontrados durante el escaneo.
+ * @param formData - The FormData object to scan.
+ * @param options - Scan options.
+ * @returns An array of strings containing the issues found during the scan.
  *
  * @remarks
- * Esta función recorre los datos de un objeto FormData y realiza un escaneo de seguridad.
- * Los archivos se escanean por nombre. Los problemas encontrados se agregan a un array
- * y se devuelven al finalizar el escaneo.
+ * This function walks the data of a FormData object and runs a security scan.
+ * Files are scanned by name. The issues found are added to an array
+ * and returned when the scan finishes.
  * @author Andres Gutierrez Velez
  * @since 21/06/2024
  * @contact sr.willardkraft@gmail.com

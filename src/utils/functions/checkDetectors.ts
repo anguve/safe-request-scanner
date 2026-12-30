@@ -102,20 +102,20 @@ function clipForScan(
 }
 
 /**
- * Comprueba los detectores de seguridad en un valor dado y agrega los problemas detectados a una lista de problemas.
+ * Runs the security detectors on a given value and adds the detected issues to a list of issues.
  *
- * El valor se analiza en crudo y también en variantes decodificadas (URL,
- * entidades HTML y escapes de JavaScript). Cada detector se reporta como
- * máximo una vez por valor, aunque varias variantes coincidan.
+ * The value is analyzed raw and also in decoded variants (URL,
+ * HTML entities and JavaScript escapes). Each detector is reported at
+ * most once per value, even if several variants match.
  *
- * Los mensajes citan un extracto corto y escapado del valor, nunca el valor
- * completo, para que no se puedan inyectar líneas en los logs.
+ * Messages quote a short, escaped excerpt of the value, never the whole
+ * value, so no lines can be injected into the logs.
  *
- * @param value - El valor a comprobar.
- * @param key - La clave asociada al valor.
- * @param issues - La lista de problemas detectados.
- * @param options - Las opciones de escaneo.
- * @param isKey - Indica si el valor es una clave.
+ * @param value - The value to check.
+ * @param key - The key associated with the value.
+ * @param issues - The list of detected issues.
+ * @param options - The scan options.
+ * @param isKey - Whether the value is a key.
  * @returns void
  *
  * @example

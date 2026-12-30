@@ -2,16 +2,16 @@ import { ScanOptions } from '../interfaces/ITScanOptions';
 import { checkDetectors } from '../utils/functions/checkDetectors';
 
 /**
- * Escanea las cookies proporcionadas y busca posibles problemas de seguridad.
+ * Scans the given cookies for potential security issues.
  *
- * @param cookies - Un objeto que representa las cookies a escanear.
- * @param options - Opciones de escaneo.
- * @returns Un array de strings que contiene los problemas de seguridad encontrados.
+ * @param cookies - An object representing the cookies to scan.
+ * @param options - Scan options.
+ * @returns An array of strings containing the security issues found.
  *
  * @remarks
- * Esta función escanea las claves y/o los valores de las cookies, según las opciones.
- * Utiliza los detectores de seguridad configurados en las opciones para buscar posibles problemas.
- * Los problemas encontrados se agregan al array de issues y se devuelven al finalizar el escaneo.
+ * This function scans the cookie keys and/or values, depending on the options.
+ * It uses the security detectors configured in the options to look for potential issues.
+ * The issues found are added to the issues array and returned when the scan finishes.
  *
  * @author Andres Gutierrez Velez
  * @since 21/06/2024

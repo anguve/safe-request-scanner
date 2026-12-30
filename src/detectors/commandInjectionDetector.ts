@@ -14,16 +14,16 @@ const CHAINED_COMMAND_PATTERN = new RegExp(
 );
 
 /**
- * Detecta si hay una posible vulnerabilidad de inyección de comandos en una cadena dada.
+ * Detects a potential command injection vulnerability in a given string.
  *
- * Marca llamadas peligrosas como system(...) y un separador de shell
- * seguido de un comando. Un texto normal como "find the file" no se
- * considera inyección.
+ * Flags dangerous calls such as system(...) and a shell separator
+ * followed by a command. Ordinary text such as "find the file" is not
+ * considered an injection.
  *
- * @param input - La cadena a analizar.
- * @returns `true` si se detecta una posible inyección de comandos, de lo contrario `false`.
+ * @param input - The string to analyze.
+ * @returns `true` if a potential command injection is detected, otherwise `false`.
  *
- * @autor Andres Gutierrez Velez
+ * @author Andres Gutierrez Velez
  * @since 21/06/2024
  * @contact sr.willardkraft@gmail.com
  */

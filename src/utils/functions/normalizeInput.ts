@@ -11,13 +11,13 @@ const HTML_ENTITIES: Record<string, string> = {
 };
 
 /**
- * Devuelve variantes de un texto para el escaneo: original, URL-decoded
- * (hasta dos veces), con entidades HTML resueltas y con escapes de
- * JavaScript resueltos. Así se detectan payloads ofuscados como
- * `%3Cscript%3E`, `&lt;script&gt;`, `&#60script` o `\u003cscript`.
+ * Returns variants of a text for scanning: the original, URL-decoded
+ * (up to twice), with HTML entities resolved and with JavaScript
+ * escapes resolved. This catches obfuscated payloads such as
+ * `%3Cscript%3E`, `&lt;script&gt;`, `&#60script` or `\u003cscript`.
  *
- * @param input - Texto original a normalizar.
- * @returns Lista de variantes únicas, empezando por el original.
+ * @param input - The original text to normalize.
+ * @returns A list of unique variants, starting with the original.
  */
 export function normalizeInput(input: string): string[] {
   const variants = new Set<string>([input]);

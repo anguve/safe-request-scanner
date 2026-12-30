@@ -21,8 +21,8 @@ const XPATH_INJECTION_PATTERNS = [
 /**
  * Detects if there is a potential XPath injection in a given input.
  *
- * Ya no marca cualquier texto con "and" u "or". Hace falta un payload
- * de inyección XPath reconocible.
+ * It no longer flags any text containing "and" or "or". A recognizable
+ * XPath injection payload is required.
  *
  * @param input - The input to analyze.
  * @returns `true` if a potential XPath injection is detected, otherwise `false`.

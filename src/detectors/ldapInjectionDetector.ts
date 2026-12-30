@@ -12,15 +12,15 @@ const LDAP_INJECTION_PATTERNS = [
 ];
 
 /**
- * Detecta si hay una posible inyección LDAP en una cadena dada.
+ * Detects a potential LDAP injection in a given string.
  *
- * Ya no marca palabras sueltas como "admin" ni DNs legítimos del tipo
- * OU=Users,DC=example,DC=com. Busca URLs LDAP y filtros de inyección.
+ * It no longer flags single words such as "admin" or legitimate DNs like
+ * OU=Users,DC=example,DC=com. It looks for LDAP URLs and injection filters.
  *
- * @param input - La cadena a analizar.
- * @returns `true` si se detecta una posible inyección LDAP, de lo contrario `false`.
+ * @param input - The string to analyze.
+ * @returns `true` if a potential LDAP injection is detected, otherwise `false`.
  *
- * @autor Andres Gutierrez Velez
+ * @author Andres Gutierrez Velez
  * @since 21/06/2024
  * @contact sr.willardkraft@gmail.com
  */

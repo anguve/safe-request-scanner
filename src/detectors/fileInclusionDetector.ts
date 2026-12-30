@@ -21,15 +21,15 @@ const FILE_INCLUSION_PATTERNS = [
 ];
 
 /**
- * Detecta si hay una posible vulnerabilidad de inclusión de archivos en una cadena dada.
+ * Detects a potential file inclusion vulnerability in a given string.
  *
- * Busca path traversal, wrappers PHP y inclusiones remotas. Ya no marca
- * system/exec como inclusión de archivos: eso corresponde a command injection.
+ * Looks for path traversal, PHP wrappers and remote inclusion. It no longer flags
+ * system/exec as file inclusion: that belongs to command injection.
  *
- * @param input - La cadena a analizar.
- * @returns `true` si se detecta una posible vulnerabilidad de inclusión de archivos, de lo contrario `false`.
+ * @param input - The string to analyze.
+ * @returns `true` if a potential file inclusion vulnerability is detected, otherwise `false`.
  *
- * @autor Andres Gutierrez Velez
+ * @author Andres Gutierrez Velez
  * @since 21/06/2024
  * @contact sr.willardkraft@gmail.com
  */

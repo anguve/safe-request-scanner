@@ -34,22 +34,22 @@ const DEFAULT_SCAN_OPTIONS = {
 };
 
 /**
- * Escanea una solicitud HTTP en busca de posibles problemas de seguridad.
+ * Scans an HTTP request for potential security issues.
  *
- * @param params - Los parámetros de la solicitud a escanear ..
- * @returns Un array de cadenas que representan los problemas de seguridad encontrados.
+ * @param params - The request parameters to scan.
+ * @returns An array of strings describing the security issues found.
  *
  * @remarks
- * Esta función escanea una solicitud HTTP en busca de posibles problemas de seguridad en la URL, el cuerpo, los encabezados, los datos del formulario y las cookies.
+ * This function scans an HTTP request for potential security issues in the URL, body, headers, form data and cookies.
  *
- * @param url - La URL de la solicitud.
- * @param body - El cuerpo de la solicitud.
- * @param headers - Los encabezados de la solicitud.
- * @param formData - Los datos del formulario de la solicitud.
- * @param cookies - Las cookies de la solicitud.
- * @param options - Las opciones de escaneo personalizadas.
+ * @param url - The request URL.
+ * @param body - The request body.
+ * @param headers - The request headers.
+ * @param formData - The request form data.
+ * @param cookies - The request cookies.
+ * @param options - Custom scan options.
  *
- * @returns Un array de cadenas que representan los problemas de seguridad encontrados.
+ * @returns An array of strings describing the security issues found.
  * @author Andres Gutierrez Velez
  * @since 21/06/2024
  * @contact sr.willardkraft@gmail.com

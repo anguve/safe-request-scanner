@@ -6,17 +6,17 @@ import {
 } from '../utils/functions/scanUnknown';
 
 /**
- * Escanea el cuerpo de una solicitud HTTP y busca posibles problemas de seguridad.
+ * Scans the body of an HTTP request for potential security issues.
  *
- * @param body - El cuerpo de la solicitud HTTP.
- * @param options - Opciones de escaneo.
- * @returns Un array de cadenas que representan los problemas encontrados en el escaneo.
+ * @param body - The HTTP request body.
+ * @param options - Scan options.
+ * @returns An array of strings describing the issues found during the scan.
  *
  * @remarks
- * Esta función escanea el cuerpo de una solicitud HTTP en busca de posibles problemas de seguridad.
- * Puede escanear las claves y/o los valores del cuerpo, dependiendo de las opciones proporcionadas.
- * Los objetos y arrays anidados se recorren en profundidad.
- * Los problemas encontrados se agregan a un array y se devuelven al final del escaneo.
+ * This function scans the body of an HTTP request for potential security issues.
+ * It can scan the body keys and/or values, depending on the options provided.
+ * Nested objects and arrays are walked depth-first.
+ * The issues found are added to an array and returned at the end of the scan.
  * @author Andres Gutierrez Velez
  * @since 21/06/2024
  * @contact sr.willardkraft@gmail.com
