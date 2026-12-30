@@ -6,6 +6,17 @@ import { scanHeaders } from './scan/scanHeaders';
 import { scanUrl } from './scan/scanUrl';
 import { ScanOptions } from './interfaces/ITScanOptions';
 
+export { scanBody, scanCookies, scanFormData, scanHeaders, scanUrl };
+export { detectSQLInjection, isSQLSentence } from './detectors/sqlInjectionDetector';
+export { detectXSS } from './detectors/xssDetector';
+export { detectCommandInjection } from './detectors/commandInjectionDetector';
+export { detectLDAPInjection } from './detectors/ldapInjectionDetector';
+export { detectXPathInjection } from './detectors/xpathInjectionDetector';
+export { detectFileInclusion } from './detectors/fileInclusionDetector';
+export { detectXXEInjection } from './detectors/detectXXEInjection';
+export type { ScanOptions } from './interfaces/ITScanOptions';
+export type { ScanRequestParams } from './interfaces/ITScanRequestParams';
+
 const DEFAULT_OPTIONS: ScanOptions = {
   keys: true,
   values: true,

@@ -27,77 +27,75 @@ npm install safe-request-scanner
 
 ## A continuación se muestra un ejemplo de cómo utilizar la función scanRequest para escanear una solicitud HTTP:
 
-`
+```ts
+import { scanRequest } from 'safe-request-scanner';
 
-    import { scanRequest } from 'safe-request-scanner';
+const url = 'http://example.com?param1=value1&param2=value2';
+const body = {
+    username: 'john_doe',
+    password: 'securePassword123',
+    email: 'john.doe@example.com',
+};
+const headers = {
+    'User-Agent': 'Mozilla/5.0',
+    'Content-Type': 'application/json',
+};
+const formData = new FormData();
+formData.append('firstName', 'John');
+formData.append('lastName', 'Doe');
+const cookies = {
+    sessionId: 'abcd1234',
+};
 
-    const url = 'http://example.com?param1=value1&param2=value2';
-    const body = {
-        username: 'john_doe',
-        password: 'securePassword123',
-        email: 'john.doe@example.com',
-    };
-    const headers = {
-        'User-Agent': 'Mozilla/5.0',
-        'Content-Type': 'application/json',
-    };
-    const formData = new FormData();
-    formData.append('firstName', 'John');
-    formData.append('lastName', 'Doe');
-    const cookies = {
-        sessionId: 'abcd1234',
-    };
+const scanOptions = {
+    checkUrl: {
+        keys: false,
+        values: true,
+        detectSentences: true,
+        detectReservedWords: true,
+    },
+    checkBody: {
+        keys: true,
+        values: true,
+        detectSentences: true,
+        detectReservedWords: true,
+    },
+    checkHeaders: {
+        keys: true,
+        values: true,
+        detectSentences: true,
+        detectReservedWords: true,
+    },
+    checkFormData: {
+        keys: true,
+        values: true,
+        detectSentences: true,
+        detectReservedWords: true,
+    },
+    checkCookies: {
+        keys: true,
+        values: true,
+        detectSentences: true,
+        detectReservedWords: true,
+    },
+};
 
-    const scanOptions = {
-        checkUrl: {
-            keys: false,
-            values: true,
-            detectSentences: true,
-            detectReservedWords: true,
-        },
-        checkBody: {
-            keys: true,
-            values: true,
-            detectSentences: true,
-            detectReservedWords: true,
-        },
-        checkHeaders: {
-            keys: true,
-            values: true,
-            detectSentences: true,
-            detectReservedWords: true,
-        },
-        checkFormData: {
-            keys: true,
-            values: true,
-            detectSentences: true,
-            detectReservedWords: true,
-        },
-        checkCookies: {
-            keys: true,
-            values: true,
-            detectSentences: true,
-            detectReservedWords: true,
-        },
-    };
+const issues = scanRequest({
+    url,
+    body,
+    headers,
+    formData,
+    cookies,
+    options: scanOptions,
+});
 
-    const issues = scanRequest({
-        url,
-        body,
-        headers,
-        formData,
-        cookies,
-        options: scanOptions,
-    });
-
-    if (issues.length > 0) {
-        console.log('Potential security issues detected:');
-        issues.forEach((issue) => console.log(issue));
-    } else {
-        console.log('No issues detected.');
-    }
-
-`
+if (issues.length > 0) {
+    console.log('Potential security issues detected:');
+    issues.forEach((issue) => console.log(issue));
+} else {
+    console.log('No issues detected.');
+}
+```
 
 # Detalles de Implementación
 
@@ -121,9 +119,9 @@ Parámetros
 
 ## Security / Seguridad / 安全 / セキュリティ / Безопасность
 
-**English.** Report vulnerabilities privately to sr.willardkraft@gmail.com or through [GitHub private reporting](https://github.com/anguve/safe-request-scanner/security/advisories/new). See [SECURITY.md](SECURITY.md). This library is a heuristic helper, not a web application firewall. Version 0.4.6-alpha fixes a regular-expression denial of service (ReDoS) in the SQL and XXE detectors. Version 0.4.7-alpha scans raw and decoded values, walks nested bodies, and reduces false positives. Credit: F1Security Team HLML (@HLMLSAMDO).
+**English.** Report vulnerabilities privately to sr.willardkraft@gmail.com or through [GitHub private reporting](https://github.com/anguve/safe-request-scanner/security/advisories/new). See [SECURITY.md](SECURITY.md). This library is a heuristic helper, not a web application firewall. Version 0.4.6-alpha fixes a regular-expression denial of service (ReDoS) in the SQL and XXE detectors. Version 0.4.7-alpha scans raw and decoded values, walks nested bodies, and reduces false positives. Version 0.4.8-alpha restores `DELETE FROM` detection, reports values nested past the scan limits, and cuts more false positives. Credit: F1Security Team HLML (@HLMLSAMDO).
 
-**Español.** Reporta vulnerabilidades en privado a sr.willardkraft@gmail.com o mediante el [reporte privado de GitHub](https://github.com/anguve/safe-request-scanner/security/advisories/new). Consulta [SECURITY.md](SECURITY.md). Esta librería es una ayuda heurística, no un firewall de aplicaciones web. La versión 0.4.6-alpha corrige una denegación de servicio por expresiones regulares (ReDoS) en los detectores SQL y XXE. La versión 0.4.7-alpha escanea valores en crudo y decodificados, recorre bodies anidados y reduce falsos positivos. Crédito: F1Security Team HLML (@HLMLSAMDO).
+**Español.** Reporta vulnerabilidades en privado a sr.willardkraft@gmail.com o mediante el [reporte privado de GitHub](https://github.com/anguve/safe-request-scanner/security/advisories/new). Consulta [SECURITY.md](SECURITY.md). Esta librería es una ayuda heurística, no un firewall de aplicaciones web. La versión 0.4.6-alpha corrige una denegación de servicio por expresiones regulares (ReDoS) en los detectores SQL y XXE. La versión 0.4.7-alpha escanea valores en crudo y decodificados, recorre bodies anidados y reduce falsos positivos. La versión 0.4.8-alpha recupera la detección de `DELETE FROM`, reporta valores anidados más allá de los límites y reduce más falsos positivos. Crédito: F1Security Team HLML (@HLMLSAMDO).
 
 **中文。** 请通过 sr.willardkraft@gmail.com 或 [GitHub 私下报告](https://github.com/anguve/safe-request-scanner/security/advisories/new) 私下报告漏洞。详见 [SECURITY.md](SECURITY.md)。本库是启发式辅助工具，不是 Web 应用防火墙。0.4.6-alpha 修复了 SQL 与 XXE 检测器中的正则表达式拒绝服务（ReDoS）。0.4.7-alpha 会扫描原始值与解码后的值，遍历嵌套 body，并减少误报。致谢：F1Security Team HLML (@HLMLSAMDO)。
 
@@ -133,7 +131,9 @@ Parámetros
 
 # Retorno
 
-## Devuelve un array de cadenas que representan los problemas de seguridad encontrados.
+Devuelve un array de cadenas con los problemas encontrados. Cada detector se reporta una vez por valor, y el mensaje cita un extracto escapado de hasta 200 caracteres, nunca el valor completo.
+
+Límites internos, que se reportan como problema si se superan: profundidad de anidamiento 8 y 10.000 valores por body o FormData.
 
 ## Funciones de Escaneo Específicas
 
@@ -149,6 +149,8 @@ Parámetros
 
 ### Detectores de Seguridad
 
+Todas estas funciones se exportan desde el paquete: `import { scanUrl, detectXSS } from 'safe-request-scanner'`.
+
 ### detectSQLInjection(input): Detecta inyecciones SQL.
 
 ### isSQLSentence(input): Verifica si una cadena contiene una sentencia SQL.
@@ -163,36 +165,7 @@ Parámetros
 
 ### detectFileInclusion(input): Detecta inclusiones de archivos.
 
-# Configuración de Proyecto
-
-`
-
-    {
-        "name": "safe-request-scanner",
-        "version": "0.4.7-alpha",
-        "main": "dist/index.js",
-        "types": "dist/index.d.ts",
-        "scripts": {
-            "test": "echo \"Error: no test specified\" && exit 1",
-            "build": "tsc",
-            "start": "ts-node src/index.ts"
-            },
-        "devDependencies": {
-            "@types/node": "^20.14.7",
-            "typescript": "^5.5.2",
-            "ts-node": "^10.4.0"
-            },
-        "keywords": [
-            "security",
-            "sql injection",
-            "xss",
-            "input validation"
-            ],
-        "author": "Andres Gutierrez",
-        "license": "MIT"
-    }
-
-`
+### detectXXEInjection(input): Detecta inyecciones XXE.
 
 # Contribuciones
 

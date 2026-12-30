@@ -1,6 +1,9 @@
 import { ScanOptions } from '../interfaces/ITScanOptions';
 import { checkDetectors } from '../utils/functions/checkDetectors';
-import { scanUnknown } from '../utils/functions/scanUnknown';
+import {
+  createScanState,
+  scanUnknown,
+} from '../utils/functions/scanUnknown';
 
 /**
  * Escanea los datos de un objeto FormData en busca de posibles problemas de seguridad.
@@ -23,6 +26,7 @@ export function scanFormData(
 ): string[] {
   const issues: string[] = [];
   const { keys, values } = options;
+  const state = createScanState();
 
   formData.forEach((value, key) => {
     if (keys) {
@@ -30,7 +34,7 @@ export function scanFormData(
     }
 
     if (values !== false) {
-      scanUnknown(value, key, issues, options);
+      scanUnknown(value, key, issues, options, 0, state);
     }
   });
 

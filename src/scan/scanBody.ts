@@ -1,6 +1,9 @@
 import { ScanOptions } from '../interfaces/ITScanOptions';
 import { checkDetectors } from '../utils/functions/checkDetectors';
-import { scanUnknown } from '../utils/functions/scanUnknown';
+import {
+  createScanState,
+  scanUnknown,
+} from '../utils/functions/scanUnknown';
 
 /**
  * Escanea el cuerpo de una solicitud HTTP y busca posibles problemas de seguridad.
@@ -21,17 +24,18 @@ import { scanUnknown } from '../utils/functions/scanUnknown';
 export function scanBody(body: unknown, options: ScanOptions): string[] {
   const issues: string[] = [];
   const { keys, values } = options;
+  const state = createScanState();
 
   if (body == null || typeof body !== 'object') {
     if (values !== false && body != null) {
-      scanUnknown(body, 'body', issues, options);
+      scanUnknown(body, 'body', issues, options, 0, state);
     }
     return issues;
   }
 
   if (Array.isArray(body)) {
     if (values !== false) {
-      scanUnknown(body, 'body', issues, options);
+      scanUnknown(body, 'body', issues, options, 0, state);
     }
     return issues;
   }
@@ -46,7 +50,7 @@ export function scanBody(body: unknown, options: ScanOptions): string[] {
 
   if (values !== false) {
     Object.entries(record).forEach(([key, value]) => {
-      scanUnknown(value, key, issues, options);
+      scanUnknown(value, key, issues, options, 0, state);
     });
   }
 

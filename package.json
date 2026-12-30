@@ -1,6 +1,6 @@
 {
   "name": "safe-request-scanner",
-  "version": "0.4.7-alpha",
+  "version": "0.4.8-alpha",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
   "repository": {

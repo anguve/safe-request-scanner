@@ -26,7 +26,7 @@ export function scanHeaders(
       checkDetectors(key, key, issues, options, true);
     }
 
-    if (values) {
+    if (values !== false) {
       checkDetectors(value, key, issues, options);
     }
   });

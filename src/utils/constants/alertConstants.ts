@@ -17,4 +17,8 @@ export const ALERT_MESSAGES = {
     `Potential XXE Injection detected in ${key}: "${value}".`,
   inputTooLong: (key: string, maxLength: number) =>
     `Input exceeds maximum scan length of ${maxLength} characters in ${key}.`,
+  maxDepthExceeded: (key: string, maxDepth: number) =>
+    `Input exceeds maximum nesting depth of ${maxDepth} in ${key}; deeper values were not scanned.`,
+  maxNodesExceeded: (maxNodes: number) =>
+    `Input exceeds maximum of ${maxNodes} scanned values; remaining values were not scanned.`,
 };

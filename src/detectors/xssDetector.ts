@@ -9,15 +9,14 @@ const XSS_PATTERNS = [
   /<iframe\b/i,
   /<object\b/i,
   /<embed\b/i,
-  /<svg\b/i,
   /\bexpression\s*\(/i,
   /<img\b[^>]{0,2000}\bon[a-z]+\s*=/i,
   /<link\b[^>]{0,2000}\bhref\s*=\s*["']?\s*javascript:/i,
   /<base\b[^>]{0,2000}\bhref\s*=\s*["']?\s*javascript:/i,
   /<meta\b[^>]{0,2000}http-equiv\s*=\s*["']?refresh/i,
-  /\balert\s*\(/i,
-  /\bconfirm\s*\(/i,
-  /\bprompt\s*\(/i,
+  // alert(1), confirm('x'), prompt(document.cookie), alert`1`, but not
+  // ordinary text such as "please confirm (yes or no)".
+  /\b(?:alert|confirm|prompt)\s*(?:`|\(\s*(?:[\d'"`\/)]|document\b|window\b|this\b|top\b|self\b|[a-z_$][\w$]{0,64}\s*\)))/i,
   /\bwindow\.location\b\s*=/i,
   /\bdocument\.cookie\b/i,
   /\bdocument\.write\s*\(/i,
