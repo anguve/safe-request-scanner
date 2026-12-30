@@ -25,7 +25,8 @@ jobs:
       # Trusted Publishing needs npm 11.5.1 or later.
       - run: npm install -g npm@latest
 
-      - run: npm ci
+      # package-lock.json is not committed (see .gitignore), so use npm install.
+      - run: npm install
       - run: npm test -- --coverage=false
       - run: npm run build
       - run: npm publish --tag latest
